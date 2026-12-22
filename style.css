@@ -53,7 +53,9 @@ html[data-lang="pt"] [lang="en"]:not(html), html[data-lang="en"] [lang="pt-BR"]:
 .marca img { width: 44px; height: 44px; border-radius: 50%; }
 .topo nav { display: flex; gap: 1.75rem; margin-left: auto; }
 .topo nav a { padding: .5rem 0; text-decoration: none; }
-.topo nav a:hover { text-decoration: underline; text-decoration-color: var(--ouro); }
+.topo nav a { border-bottom: 3px solid transparent; }
+.topo nav a:hover { border-color: var(--madeira-clara); }
+.topo nav a[aria-current] { border-color: var(--ouro); color: var(--ouro-claro); }
 .idiomas { display: flex; border: 2px solid var(--ouro); }
 .idiomas button { min-width: 3.4rem; min-height: 2.5rem; padding: 0 .7rem; border: 0; background: transparent; color: inherit; font: 700 1rem/1 var(--texto); white-space: nowrap; cursor: pointer; }
 .idiomas button[aria-pressed="true"] { background: var(--ouro); color: var(--tinta); }
@@ -157,10 +159,92 @@ main > section { padding: clamp(3.5rem, 8vw, 6.5rem) var(--lado); }
 .galeria video { grid-column: 1 / -1; width: 100%; aspect-ratio: 16/9; background: #000; }
 .galeria img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
 
-/* ---------- estúdio (mesma cor de fundo da arte da marca) ---------- */
-.estudio { background: #160e1e; color: var(--pergaminho-claro); }
-.estudio .miolo { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 34rem); justify-content: center; align-items: center; gap: clamp(1.5rem, 6vw, 5rem); }
-.estudio .fala { display: grid; justify-items: start; gap: 1.1rem; }
+/* ---------- capa do estúdio (mesma cor de fundo da arte da marca) ---------- */
+.casa { background: #160e1e; color: var(--pergaminho-claro); }
+.abre-texto { display: grid; grid-template-columns: auto minmax(0, 40rem); align-items: center; justify-content: center; gap: clamp(1.5rem, 5vw, 4.5rem); padding: clamp(1.5rem, 4vw, 3.5rem) var(--lado) clamp(2.5rem, 5vw, 4.5rem); }
+.abre-texto img { width: clamp(9rem, 20vw, 17rem); }
+.abre-texto h1 { font: 400 clamp(2.5rem, 5.4vw, 4.5rem)/1.02 var(--titulo); text-wrap: balance; }
+.abre-texto p { margin-top: 1.1rem; font-size: 1.3125rem; max-width: 34rem; }
+.jogos { display: grid; grid-template-columns: 1fr 1fr; }
+.jogo { display: grid; grid-template-rows: auto 1fr; text-decoration: none; }
+.jogo-vila { background: var(--noite); }
+.jogo-guerra { background: #121a22; }
+.jogo .arte { position: relative; display: block; height: clamp(17rem, 34vw, 31rem); overflow: hidden; }
+.jogo .arte > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.jogo-vila .arte::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, var(--noite)); }
+.jogo .ficha { display: grid; grid-template-rows: 11.5rem auto 1fr; justify-items: start; gap: 1.1rem; padding: 0 var(--lado) 2.75rem; }
+.jogo h2 { align-self: end; }
+.jogo h2 img { position: relative; width: 14.5rem; margin-top: -4rem; }
+.resumo-jogo { max-width: 31rem; font-size: 1.25rem; line-height: 1.45; }
+.pe-jogo { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; align-self: end; padding-top: .5rem; }
+.estado { color: var(--ouro-claro); }
+.ver { padding: .75rem 1.4rem; background: var(--ouro); color: var(--tinta); font-weight: 700; clip-path: var(--degrau); }
+.jogo:hover .ver { background: var(--ouro-claro); }
+.jogo:focus-visible { outline-offset: -6px; }
+.letreiro { font: 400 clamp(3rem, 5.6vw, 4.75rem)/.95 var(--titulo); color: #efe6d2; }
+.letreiro small { display: block; margin-bottom: .1em; font-size: .46em; color: #d2614a; }
+.siga { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; padding: 2.75rem var(--lado); font-size: 1.25rem; }
+
+/* ---------- New Eden: Song of War ---------- */
+.so { --px: 3; position: absolute; bottom: 0; left: var(--x); display: block; width: calc(var(--w) * var(--px) * 1px); height: calc(var(--h) * var(--px) * 1px); background-size: 100% 100%; image-rendering: pixelated; }
+.lobo { --w: 27; --h: 30; background-image: url(assets/song/lobo.webp); }
+.raposa { --w: 22; --h: 20; background-image: url(assets/song/raposa.webp); }
+.sapo { --w: 10; --h: 6; background-image: url(assets/song/sapo.webp); }
+.gafanhoto { --w: 9; --h: 5; background-image: url(assets/song/gafanhoto.webp); }
+.rato { --w: 19; --h: 6; background-image: url(assets/song/rato.webp); }
+.arbusto { --w: 25; --h: 23; background-image: url(assets/song/arbusto.webp); }
+.pedra { --w: 22; --h: 23; background-image: url(assets/song/pedra.webp); }
+.arvore { --w: 62; --h: 88; background-image: url(assets/song/arvore.webp); }
+.campo { position: absolute; inset: 0; display: block; overflow: hidden; background: linear-gradient(#141d28 0 30%, #1e2b38 30% 52%, #33424c 52% 68%, #5b5a55 68% 78%, #8a5a42 78%); }
+.campo b { position: absolute; display: block; }
+.campo .lua { top: 13%; right: 16%; width: 56px; height: 56px; background: #d9d3c0; clip-path: var(--degrau); }
+.campo .serra { inset: auto 0 calc(var(--chao) - 6px); height: 26%; background: #26313a; clip-path: polygon(0 60%, 6% 60%, 6% 42%, 13% 42%, 13% 22%, 20% 22%, 20% 48%, 29% 48%, 29% 68%, 40% 68%, 40% 40%, 47% 40%, 47% 14%, 55% 14%, 55% 34%, 63% 34%, 63% 58%, 74% 58%, 74% 30%, 82% 30%, 82% 52%, 91% 52%, 91% 38%, 100% 38%, 100% 100%, 0 100%); }
+.campo { --chao: 16%; }
+.campo.grande { --chao: 84px; }
+.campo .terra { inset: auto 0 0; height: var(--chao); background: linear-gradient(#4b5a35 0 5px, #323f28 5px 16px, #212b1d 16px); }
+.campo .so { bottom: calc(var(--chao) - 8px); }
+.campo .arvore { filter: brightness(.42) saturate(.7); }
+.campo .pedra, .campo .arbusto { filter: brightness(.75); }
+
+.guerra { background: #1a222a; color: #e4dcc8; }
+.hero-guerra { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(50rem, 92svh); }
+.hero-guerra .campo { z-index: -1; }
+.guerra-texto { display: grid; justify-items: start; gap: 1.3rem; padding: clamp(1.5rem, 5vh, 4rem) var(--lado) 22rem; }
+.guerra-texto .letreiro { font-size: clamp(4rem, 11vw, 9rem); }
+.guerra-texto .pitch { max-width: 33rem; }
+.guerra .selo { background: #7d2a20; color: #f7e6c8; }
+.era { background: #121a22; }
+.era .miolo { display: grid; gap: 1.2rem; }
+.era p { max-width: 44rem; font-size: 1.375rem; line-height: 1.5; }
+.rancor .miolo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+.rancor-texto { display: grid; gap: 1.1rem; }
+.nota { font-size: 1.0625rem; color: #aba595; }
+.memorias { padding: 0; list-style: none; }
+.memorias li { display: grid; grid-template-columns: minmax(0, 13rem) 1fr 3.6rem; align-items: center; gap: 1rem; padding: .8rem 0; border-bottom: 2px solid #2d3842; }
+.memorias small { display: block; font-size: 1rem; color: #aba595; }
+.memorias .feito { line-height: 1.25; }
+.risco b { display: block; width: calc(var(--v) / 60 * 100%); height: 18px; background: #b23c2a; }
+.bem .risco b { background: #7d9448; }
+.memorias strong { font: 400 2.1rem/1 var(--titulo); text-align: right; color: #e2705a; }
+.memorias .bem strong { color: #a9c26a; }
+.povos { background: #d8d2c2; color: #22201c; }
+.povos ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 6vw, 5rem); margin: 2rem 0 1.6rem; padding: 0; list-style: none; }
+.povos li { padding: 1.15rem 0 1.25rem; border-top: 2px solid #aea690; }
+.povos h3 { color: #7d2a20; }
+.povos .linhagens, .povos .nota { color: #5a5548; }
+.natureza { background: #26331f; }
+.natureza .miolo { display: grid; grid-template-columns: minmax(0, 30rem) 1fr; gap: 2rem 4rem; align-items: end; }
+.natureza p { margin-top: 1rem; }
+.cadeia { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-bottom: 6px; border-bottom: 6px solid #56692f; }
+.cadeia .so { --px: 4; position: static; flex: none; }
+.andamento { background: #121a22; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 6vw, 5rem); margin: 2rem 0 2.25rem; }
+.duas ul { margin-top: .9rem; padding-left: 1.2rem; }
+.duas li + li { margin-top: .6rem; }
+.duas li::marker { color: #d2614a; }
+.andamento .botao { margin-top: 1.2rem; }
+.guerra .rodape { background: #0c1218; }
+.guerra .legal { border-color: #2d3842; color: #aba595; }
 
 /* ---------- rodapé ---------- */
 .rodape { padding: clamp(3rem, 6vw, 4.5rem) var(--lado) 2rem; background: var(--madeira); color: var(--pergaminho-claro); }
@@ -194,20 +278,34 @@ main > section { padding: clamp(3.5rem, 8vw, 6.5rem) var(--lado); }
 }
 @media (max-width: 900px) {
   .canto, .mercado, .foco, .bichos { grid-column: 1 / -1; }
-  .estudio .miolo { grid-template-columns: minmax(0, 34rem); }
-  .estudio .marca-grande { width: min(20rem, 80%); justify-self: center; }
+  .jogos, .rancor .miolo, .natureza .miolo { grid-template-columns: 1fr; }
+  .jogo .arte { height: clamp(16rem, 58vw, 28rem); }
+  .jogo .ficha { grid-template-rows: auto; padding-top: 1.25rem; }
 }
 @media (max-width: 640px) {
   .topo { gap: .75rem; padding-block: .9rem; }
   .hero .fundo { margin-top: 0; }
   .hero .fundo::after { background: linear-gradient(transparent 62%, var(--noite)); }
   .idiomas button { min-width: 2.75rem; padding: 0 .55rem; }
-  .topo nav { display: none; }
+  .topo { flex-wrap: wrap; row-gap: .4rem; }
+  .topo nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: .75rem; font-size: clamp(1rem, 4.8vw, 1.1875rem); white-space: nowrap; }
   .topo .idiomas { margin-left: auto; }
   .marca { gap: .5rem; font-size: 1.25rem; }
   .marca img { width: 38px; height: 38px; }
   .quarteto { grid-template-columns: repeat(2, 1fr); }
-  .galeria, .rodape .miolo { grid-template-columns: 1fr; }
+  .galeria, .rodape .miolo, .povos ul, .duas { grid-template-columns: 1fr; }
+  .abre-texto { grid-template-columns: 1fr; justify-items: start; }
+  .campo .so-largo { display: none; }
+  .campo .lobo { --px: 3 !important; }
+  .campo .arvore { --px: 2 !important; }
+  .campo.grande .lua { display: none; }
+  .campo.grande { --chao: 60px; }
+  .hero-guerra { min-height: 0; }
+  .guerra-texto { padding-bottom: 18rem; }
+  .memorias li { grid-template-columns: 1fr 3.6rem; gap: .5rem 1rem; }
+  .memorias .risco { grid-column: 1 / -1; grid-row: 2; }
+  .cadeia { gap: .4rem; }
+  .cadeia .so { --px: 2; }
   .vila .so-largo { display: none; }
   .carta .fauna { gap: .5rem; }
   .fauna .sp { --px: 2; }

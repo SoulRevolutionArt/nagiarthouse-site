@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Idioma antes de desenhar a página: escolha salva > navegador (pt* = PT-BR, resto = EN) */
+(function(){var s;try{s=localStorage.getItem("idioma")}catch(e){}
+var l=(s==="pt"||s==="en")?s:(/^pt/i.test(navigator.language||"")?"pt":"en");
+var h=document.documentElement;h.dataset.lang=l;h.lang=l==="pt"?"pt-BR":"en"})();
+</script>
+<title>Village Goblin: Save the Cat! | NaGi Art House</title>
+<meta name="description" content="A goblin village that lives at the edge of your screen. A cozy idle game that grows while you work, study or unwind. Coming soon on Steam.">
+<link rel="canonical" href="https://nagiarthouse.com.br/village-goblin.html">
+<meta name="theme-color" content="#140a08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NaGi Art House">
+<meta property="og:url" content="https://nagiarthouse.com.br/village-goblin.html">
+<meta property="og:title" content="Village Goblin: Save the Cat! | NaGi Art House">
+<meta property="og:description" content="A goblin village that lives at the edge of your screen. A cozy idle game that grows while you work, study or unwind. Coming soon on Steam.">
+<meta property="og:image" content="https://nagiarthouse.com.br/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/pirata-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body
+  data-titulo-pt="Village Goblin: Save the Cat! | NaGi Art House"
+  data-titulo-en="Village Goblin: Save the Cat! | NaGi Art House"
+  data-desc-pt="Uma vila de goblins vivendo na borda da sua tela. Um idle aconchegante que cresce enquanto você trabalha, estuda ou descansa. Em breve na Steam."
+  data-desc-en="A goblin village that lives at the edge of your screen. A cozy idle game that grows while you work, study or unwind. Coming soon on Steam.">
+<a class="pular" href="#conteudo"><span lang="pt-BR">Pular para o conteúdo</span><span lang="en">Skip to content</span></a>
+
+<div class="hero">
+  <header class="topo">
+    <a class="marca" href="./"><img src="assets/nagi_marca.webp" width="44" height="44" alt="">NaGi Art House</a>
+    <nav data-aria-pt="Páginas do site" data-aria-en="Site pages">
+      <a href="./"><span lang="pt-BR">O estúdio</span><span lang="en">The studio</span></a>
+      <a href="village-goblin.html" aria-current="page">Village Goblin</a>
+      <a href="song-of-war.html">Song of War</a>
+    </nav>
+    <div class="idiomas" role="group" data-aria-pt="Idioma do site" data-aria-en="Site language">
+      <button type="button" data-idioma="pt" aria-label="Português do Brasil">PT-BR</button>
+      <button type="button" data-idioma="en" aria-label="English">EN</button>
+    </div>
+  </header>
+
+  <picture class="fundo">
+    <source media="(max-width: 1100px)" srcset="assets/fundo_menu_mobile.webp">
+    <img src="assets/fundo_menu.webp" width="1920" height="1080" fetchpriority="high"
+      data-alt-pt="Um goblin de terno branco joga uma moeda para o alto, ao lado de um gato sentado sobre um baú de ouro"
+      data-alt-en="A goblin in a white suit flips a coin beside a cat sitting on a chest of gold" alt="">
+  </picture>
+
+  <div class="hero-texto">
+    <h1><img src="assets/titulo.webp" width="632" height="538" alt="Village Goblin: Save the Cat!"></h1>
+    <p class="pitch">
+      <span lang="pt-BR">Os goblins trabalham. O gato cochila. Você cuida das suas coisas, e a vila vai crescendo na borda da sua tela.</span>
+      <span lang="en">The goblins work. The cat naps. You get on with your day while a village grows at the edge of your screen.</span>
+    </p>
+
+    <div class="lojas">
+      <!-- Vira botão sozinho quando SITE_CONFIG.steamUrl (site.js) for preenchido -->
+      <div data-loja="steam">
+        <span class="selo" data-em-breve><span lang="pt-BR">Em breve na Steam</span><span lang="en">Coming Soon on Steam</span></span>
+        <a class="botao" hidden><span lang="pt-BR">Ver na Steam</span><span lang="en">View on Steam</span></a>
+      </div>
+      <!-- Só aparece quando SITE_CONFIG.itchUrl (site.js) for preenchido -->
+      <div data-loja="itch" hidden>
+        <a class="botao" hidden><span lang="pt-BR">Ver no itch.io</span><span lang="en">View on itch.io</span></a>
+      </div>
+    </div>
+
+    <p class="modos"><span lang="pt-BR">Pra PC: janela normal ou Modo Canto de Tela, apertando F2.</span><span lang="en">For PC: play in a regular window or in Corner Mode with the F2 key.</span></p>
+    <ul class="linguas" data-aria-pt="Idiomas do jogo" data-aria-en="Game languages">
+      <li><bdi>Português (BR)</bdi></li><li><bdi>English</bdi></li><li><bdi>简体中文</bdi></li><li><bdi>한국어</bdi></li><li><bdi>日本語</bdi></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Faixa animada com os sprites do jogo -->
+<div class="vila-lugar">
+  <div class="vila" id="vila">
+    <div aria-hidden="true">
+      <div class="anda ceu" style="--t:34s;--ini:-12s;--parado:62%"><span class="sp anim grou_voando"></span></div>
+      <span class="chao"></span>
+      <span class="fixo sp torre so-largo" style="--x:3%"></span>
+      <span class="fixo sp armazem" style="--x:14%"></span>
+      <span class="fixo sp dormitorio so-largo" style="--x:36%"></span>
+      <span class="fixo sp taverna" style="--x:58%"></span>
+      <span class="fixo sp gramofone so-largo" style="--x:80%"></span>
+      <span class="fixo sp anim goblin_cortando so-largo" style="--x:28%"></span>
+      <span class="fixo sp anim goblin_minerando" style="--x:49%"></span>
+      <span class="fixo sp anim goblin_dormindo so-largo" style="--x:91%"></span>
+      <div class="anda" style="--t:58s;--ini:-20s;--parado:72%"><span class="sp anim goblin_andando"></span></div>
+      <div class="anda" style="--t:46s;--ini:-30s;--parado:40%"><span class="sp anim gato_andando"></span></div>
+      <div class="anda" style="--t:52s;--ini:-6s;--parado:88%"><span class="sp anim panda_andando"></span></div>
+    </div>
+    <button type="button" class="sair-canto" data-f2><span lang="pt-BR">F2: soltar a vila</span><span lang="en">F2: undock the village</span></button>
+  </div>
+</div>
+<div class="convite">
+  <p><span lang="pt-BR">Quer sentir como é? Encaixa a vila no rodapé desta página:</span><span lang="en">Want to see how it feels? Dock the village to the bottom of this page:</span></p>
+  <button type="button" class="tecla" data-f2 aria-pressed="false" data-aria-pt="F2: encaixar a vila no rodapé da página" data-aria-en="F2: dock the village to the bottom of the page">F2</button>
+</div>
+
+<main id="conteudo">
+<section id="jogo">
+  <div class="miolo">
+    <div class="abertura">
+      <h2><span lang="pt-BR">Onde o gato pisa, a terra floresce</span><span lang="en">Wherever the cat walks, the land blooms</span></h2>
+      <p><span lang="pt-BR">A terra dos goblins secou e a tribo já tinha perdido a esperança. Até que um deles desenterrou um baú, abriu um pergaminho e, do portal, saiu um gato. Agora a vila cresce em volta dele.</span>
+      <span lang="en">The goblins' land had dried up and the tribe had lost hope. Then one of them dug up a chest, opened a scroll, and a cat stepped out of the portal. Now a village is growing around it.</span></p>
+    </div>
+
+    <div class="destaques">
+      <article class="carta canto">
+        <h3><span lang="pt-BR">Uma vila no canto da tela</span><span lang="en">A village at the edge of your screen</span></h3>
+        <p><span lang="pt-BR">Aperta F2 e o jogo vira uma faixinha baixinha, sem bordas, que pode ficar sempre por cima das outras janelas. Os goblins mineram, cortam madeira e pescam sozinhos. Fechou o jogo? A vila continua, mais devagar, por até 12 horas.</span>
+        <span lang="en">Press F2 and the game becomes a slim, borderless strip that can stay on top of your other windows. Goblins mine, chop wood and fish on their own. Closed the game? The village keeps going at a gentler pace for up to 12 hours.</span></p>
+        <div class="mesa" aria-hidden="true">
+          <span class="janela"><i></i><i></i><i></i><i></i></span><span class="janela"><i></i><i></i><i></i></span>
+          <span class="faixa"><span class="sp anim goblin_minerando"></span><span class="sp anim gato_andando"></span><span class="sp anim goblin_cortando"></span><span class="sp anim panda_andando so-largo"></span><span class="sp anim goblin_dormindo so-largo"></span></span>
+        </div>
+      </article>
+
+      <article class="carta mercado">
+        <h3><span lang="pt-BR">Mercado vivo</span><span lang="en">A living market</span></h3>
+        <p><span lang="pt-BR">Vende demais e o preço cai. Espera uma cidade ficar sem peixe e ele sobe. Escuta os boatos na taverna e cria ordens de compra e venda que funcionam até com o jogo fechado.</span>
+        <span lang="en">Sell too much and the price drops. Wait for a city to run short of fish and it climbs. Listen for rumors at the tavern and set buy and sell orders that work even while the game is closed.</span></p>
+        <div class="cena" aria-hidden="true"><span class="sp armazem"></span></div>
+      </article>
+
+      <article class="carta gatos">
+        <h3><span lang="pt-BR">Os 4 gatos Mensageiros</span><span lang="en">The 4 cat Messengers</span></h3>
+        <p><span lang="pt-BR">Reúne os quatro, cada um com a sua bênção e os seus equipamentos, e protege a vila dos orcs. O gato nunca se machuca: no pior caso, ele é levado e você vai buscá-lo.</span>
+        <span lang="en">Gather all four, each with its own blessing and gear, and defend the village from the orcs. The cat is never hurt: at worst it gets catnapped, and you go bring it home.</span></p>
+        <ul class="quarteto">
+          <li><span class="sp gato_sorte" aria-hidden="true"></span><strong>Miro</strong><span lang="pt-BR">Mensageiro da Sorte</span><span lang="en">Messenger of Fortune</span></li>
+          <li><span class="sp gato_colheita" aria-hidden="true"></span><strong>Luno</strong><span lang="pt-BR">Mensageiro da Colheita</span><span lang="en">Messenger of Harvest</span></li>
+          <li><span class="sp gato_guerra" aria-hidden="true"></span><strong>Tora</strong><span lang="pt-BR">Mensageiro da Guerra</span><span lang="en">Messenger of War</span></li>
+          <li><span class="sp gato_pressa" aria-hidden="true"></span><strong>Kiki</strong><span lang="pt-BR">Mensageiro da Pressa</span><span lang="en">Messenger of Haste</span></li>
+        </ul>
+      </article>
+
+      <article class="carta foco">
+        <h3><span lang="pt-BR">Foco com lo-fi</span><span lang="en">Focus with lo-fi</span></h3>
+        <p><span lang="pt-BR">Pomodoro e cronômetro dentro do jogo: enquanto você foca, a vila produz mais. No gramofone são 30 músicas lo-fi: 16 já vêm liberadas e 14 estão em discos pra você descobrir.</span>
+        <span lang="en">A built-in Pomodoro timer and stopwatch: while you focus, the village produces more. On the gramophone, 30 lo-fi tracks: 16 from the start and 14 on records to discover.</span></p>
+        <div class="cena" aria-hidden="true"><span class="sp gramofone"></span></div>
+      </article>
+
+      <article class="carta bichos">
+        <h3><span lang="pt-BR">Planta e vê quem aparece</span><span lang="en">Plant something and see who shows up</span></h3>
+        <p><span lang="pt-BR">Flor chama borboleta, arbusto chama coelho, cogumelo chama sapo. Decora do seu jeito e atrai visitantes especiais: tucano, arara-azul, panda-vermelho, grou-de-coroa-vermelha e coruja-das-neves.</span>
+        <span lang="en">Flowers bring butterflies, bushes bring rabbits, mushrooms bring frogs. Decorate your way and attract special visitors: a toucan, a hyacinth macaw, a red panda, a red-crowned crane and a snowy owl.</span></p>
+        <div class="cena fauna" aria-hidden="true"><span class="sp tucano"></span><span class="sp arara"></span><span class="sp panda"></span><span class="sp grou"></span><span class="sp coruja"></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TRAILER E PRINTS: fica escondida até preencher "trailer" ou "screenshots" no SITE_CONFIG (site.js) -->
+<section id="imagens" class="imagens" hidden>
+  <div class="miolo">
+    <h2><span lang="pt-BR">Vê a vila em movimento</span><span lang="en">See the village in action</span></h2>
+    <div class="galeria"></div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape" id="contato">
+  <div class="miolo">
+    <div>
+      <h2><span lang="pt-BR">Contato e suporte</span><span lang="en">Contact and support</span></h2>
+      <a class="email" href="mailto:contato@nagiarthouse.com.br">contato@nagiarthouse.com.br</a>
+    </div>
+    <ul class="links">
+      <li><a href="https://www.instagram.com/nagi.arthouse/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="privacy.html"><span lang="pt-BR">Política de Privacidade</span><span lang="en">Privacy Policy</span></a></li>
+      <!-- REDES FUTURAS: quando a conta existir, troque COLE_A_URL_AQUI pelo endereço real e tire a linha do comentário.
+      <li><a href="COLE_A_URL_AQUI" target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href="COLE_A_URL_AQUI" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="COLE_A_URL_AQUI" target="_blank" rel="noopener">Xiaohongshu (RedNote)</a></li>
+      -->
+    </ul>
+    <p class="legal">© 2026 NaGi Art House. <span lang="pt-BR">Steam é uma marca registrada da Valve Corporation.</span><span lang="en">Steam is a registered trademark of Valve Corporation.</span></p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
