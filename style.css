@@ -151,7 +151,10 @@ main > section { padding: clamp(3.5rem, 8vw, 6.5rem) var(--lado); }
 .quarteto strong { font: 400 1.75rem/1 var(--titulo); color: var(--ouro-claro); }
 .carta .fauna { flex-wrap: wrap; gap: 1rem 1.3rem; margin-block: auto; }
 .fauna .sp { --px: 3; }
+/* a cauda da arara passa 5 pixels abaixo dos pés: desce o desenho para os pés ficarem na linha dos outros */
+.fauna .arara { margin-bottom: calc(var(--px) * -5px); }
 @media (min-width: 1300px) { .fauna .sp { --px: 4; } }
+@media (min-width: 901px) and (max-width: 1060px) { .fauna .sp { --px: 2; } }
 
 /* ---------- imagens (aparece quando houver prints) ---------- */
 .imagens { background: var(--madeira); color: var(--pergaminho-claro); }
