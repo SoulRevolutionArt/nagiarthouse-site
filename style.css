@@ -1,0 +1,220 @@
+/* NaGi Art House — madeira, pergaminho, ouro e musgo */
+@font-face { font-family: "Pirata One"; src: url(assets/fonts/pirata-one.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(assets/fonts/alegreya-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(assets/fonts/alegreya-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --noite: #140a08;
+  --madeira: #2c1a10;
+  --madeira-clara: #4a2e1a;
+  --tinta: #2b1a10;
+  --tinta-suave: #5b4230;
+  --pergaminho: #ead9b5;
+  --pergaminho-claro: #f5e9cf;
+  --ouro: #e0a645;
+  --ouro-claro: #f6d58a;
+  --musgo: #56692f;
+  --musgo-escuro: #37451f;
+  --vinho: #5c1a18;
+  --titulo: "Pirata One", "Palatino Linotype", Georgia, serif;
+  --texto: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --lado: clamp(1.25rem, 5vw, 4.5rem);
+  /* canto recortado em degrau, como moldura de pixel art */
+  --d: 6px;
+  --degrau: polygon(
+    0 calc(2*var(--d)), var(--d) calc(2*var(--d)), var(--d) var(--d), calc(2*var(--d)) var(--d), calc(2*var(--d)) 0,
+    calc(100% - 2*var(--d)) 0, calc(100% - 2*var(--d)) var(--d), calc(100% - var(--d)) var(--d), calc(100% - var(--d)) calc(2*var(--d)), 100% calc(2*var(--d)),
+    100% calc(100% - 2*var(--d)), calc(100% - var(--d)) calc(100% - 2*var(--d)), calc(100% - var(--d)) calc(100% - var(--d)), calc(100% - 2*var(--d)) calc(100% - var(--d)), calc(100% - 2*var(--d)) 100%,
+    calc(2*var(--d)) 100%, calc(2*var(--d)) calc(100% - var(--d)), var(--d) calc(100% - var(--d)), var(--d) calc(100% - 2*var(--d)), 0 calc(100% - 2*var(--d)));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--pergaminho); color: var(--tinta); font: 400 1.1875rem/1.55 var(--texto); }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul { margin: 0; }
+h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(2.4rem, 5vw, 3.75rem); }
+h3 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+
+/* só o idioma escolhido aparece */
+html[data-lang="pt"] [lang="en"]:not(html), html[data-lang="en"] [lang="pt-BR"]:not(html) { display: none; }
+
+.pular { position: absolute; left: 1rem; top: -4rem; z-index: 20; padding: .6rem 1rem; background: var(--ouro); color: var(--tinta); }
+.pular:focus { top: 1rem; }
+
+/* ---------- topo ---------- */
+.topo { display: flex; align-items: center; gap: 1rem 2rem; padding: 1rem var(--lado); color: var(--pergaminho-claro); }
+.marca { display: flex; align-items: center; gap: .75rem; font: 400 1.5rem/1 var(--titulo); text-decoration: none; white-space: nowrap; }
+.marca img { width: 44px; height: 44px; border-radius: 50%; }
+.topo nav { display: flex; gap: 1.75rem; margin-left: auto; }
+.topo nav a { padding: .5rem 0; text-decoration: none; }
+.topo nav a:hover { text-decoration: underline; text-decoration-color: var(--ouro); }
+.idiomas { display: flex; border: 2px solid var(--ouro); }
+.idiomas button { min-width: 3.4rem; min-height: 2.5rem; padding: 0 .7rem; border: 0; background: transparent; color: inherit; font: 700 1rem/1 var(--texto); white-space: nowrap; cursor: pointer; }
+.idiomas button[aria-pressed="true"] { background: var(--ouro); color: var(--tinta); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; isolation: isolate; background: var(--noite); color: var(--pergaminho-claro); }
+.hero .fundo { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero .fundo img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 12%; }
+.hero .fundo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 10 8 / .92) 0, rgb(20 10 8 / .72) 30%, transparent 52%), linear-gradient(rgb(20 10 8 / .75), transparent 7rem); }
+.hero-texto { display: grid; align-content: center; justify-items: start; gap: 1.4rem; width: min(31rem, 42%); min-height: min(41rem, calc(100svh - 14rem)); margin-left: var(--lado); padding: 1rem 0 2.5rem; }
+.hero h1 { width: min(23rem, 100%); }
+.hero h1 img { width: 100%; height: auto; }
+.pitch { font-size: 1.375rem; line-height: 1.45; }
+.lojas { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.selo, .botao { display: inline-block; padding: .8rem 1.5rem; clip-path: var(--degrau); --d: 4px; font-weight: 700; font-size: 1.1875rem; line-height: 1.2; }
+.selo { background: var(--madeira-clara); color: var(--ouro-claro); }
+.botao { background: var(--ouro); color: var(--tinta); text-decoration: none; }
+.botao:hover { background: var(--ouro-claro); }
+.modos { color: var(--ouro-claro); }
+.linguas { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; padding: 0; list-style: none; font-size: 1.0625rem; }
+
+/* ---------- sprites ---------- */
+.sp { --px: 2; display: block; flex: none; width: calc(var(--w) * var(--px) * 1px); height: calc(var(--h) * var(--px) * 1px); background-repeat: no-repeat; background-size: calc(var(--w) * var(--n, 1) * var(--px) * 1px) 100%; image-rendering: pixelated; }
+.anim { animation: quadros calc(var(--n) * var(--q, .12s)) steps(var(--n)) infinite; }
+@keyframes quadros { to { background-position-x: calc(var(--w) * var(--n) * var(--px) * -1px); } }
+.gato_sorte { --w: 37; --h: 44; background-image: url(assets/sprites/gato_sorte.webp); }
+.gato_colheita { --w: 38; --h: 44; background-image: url(assets/sprites/gato_colheita.webp); }
+.gato_guerra { --w: 38; --h: 47; background-image: url(assets/sprites/gato_guerra.webp); }
+.gato_pressa { --w: 39; --h: 40; background-image: url(assets/sprites/gato_pressa.webp); }
+.gato_andando { --w: 48; --h: 30; --n: 5; background-image: url(assets/sprites/gato_andando.webp); }
+.goblin_andando { --w: 48; --h: 42; --n: 12; --q: .09s; background-image: url(assets/sprites/goblin_andando.webp); }
+.goblin_minerando { --w: 64; --h: 56; --n: 9; background-image: url(assets/sprites/goblin_minerando.webp); }
+.goblin_cortando { --w: 64; --h: 40; --n: 9; background-image: url(assets/sprites/goblin_cortando.webp); }
+.goblin_dormindo { --w: 64; --h: 39; --n: 14; --q: .16s; background-image: url(assets/sprites/goblin_dormindo.webp); }
+.panda_andando { --w: 40; --h: 22; --n: 7; --q: .125s; background-image: url(assets/sprites/panda_andando.webp); }
+.grou_voando { --w: 54; --h: 47; --n: 9; --q: .1s; background-image: url(assets/sprites/grou_voando.webp); }
+.armazem { --w: 116; --h: 110; background-image: url(assets/sprites/armazem.webp); }
+.taverna { --w: 119; --h: 107; background-image: url(assets/sprites/taverna.webp); }
+.dormitorio { --w: 116; --h: 76; background-image: url(assets/sprites/dormitorio.webp); }
+.torre { --w: 71; --h: 114; background-image: url(assets/sprites/torre.webp); }
+.gramofone { --w: 94; --h: 116; background-image: url(assets/sprites/gramofone.webp); }
+.tucano { --w: 23; --h: 20; background-image: url(assets/sprites/tucano.webp); }
+.arara { --w: 27; --h: 30; background-image: url(assets/sprites/arara.webp); }
+.panda { --w: 29; --h: 23; background-image: url(assets/sprites/panda.webp); }
+.grou { --w: 22; --h: 29; background-image: url(assets/sprites/grou.webp); }
+.coruja { --w: 26; --h: 31; background-image: url(assets/sprites/coruja.webp); }
+
+/* ---------- a vila: faixa que encaixa no rodapé da janela ---------- */
+.vila-lugar { height: 176px; background: var(--madeira); }
+.vila { position: relative; height: 176px; overflow: hidden;
+  background: linear-gradient(#3a2230 0 28%, #6d3a34 28% 52%, #a9623a 52% 74%, #d39a50 74%); }
+.vila .sp { --px: 1; }
+.vila .chao { position: absolute; inset: auto 0 0; height: 24px; background: linear-gradient(#7f9440 0 4px, var(--musgo) 4px 12px, var(--musgo-escuro) 12px); }
+.vila .fixo, .vila .anda { position: absolute; bottom: 18px; }
+.vila .fixo { left: var(--x); }
+.vila .anda { left: 0; animation: anda var(--t) linear infinite; animation-delay: var(--ini); }
+.vila .ceu { bottom: 108px; }
+@keyframes anda { from { transform: translateX(100vw); } to { transform: translateX(-120px); } }
+.modo-canto .vila { position: fixed; inset: auto 0 0; z-index: 10; height: 140px; box-shadow: 0 -3px 0 var(--tinta); }
+.modo-canto .vila .ceu { bottom: 88px; }
+.modo-canto body { padding-bottom: 140px; }
+.sair-canto { display: none; position: absolute; top: .5rem; right: .5rem; min-height: 2.5rem; padding: 0 .9rem; border: 0; background: var(--madeira); color: var(--ouro-claro); font: 700 1rem/1 var(--texto); cursor: pointer; }
+.modo-canto .sair-canto { display: block; }
+
+.convite { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; padding: 1rem var(--lado); background: var(--madeira); color: var(--pergaminho-claro); }
+.tecla { min-width: 3.4rem; min-height: 2.75rem; padding: 0 .9rem; border: 0; background: var(--pergaminho-claro); color: var(--tinta); box-shadow: 0 5px 0 #a58a5c; font: 700 1.125rem/1 var(--texto); cursor: pointer; }
+.tecla:hover { background: #fff6e0; }
+.tecla:active, .tecla[aria-pressed="true"] { transform: translateY(4px); box-shadow: 0 1px 0 #a58a5c; }
+
+/* ---------- jogo ---------- */
+main > section { padding: clamp(3.5rem, 8vw, 6.5rem) var(--lado); }
+.miolo { max-width: 76rem; margin-inline: auto; }
+.abertura { display: grid; gap: 1rem; max-width: 44rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); font-size: 1.3125rem; }
+.destaques { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.25rem; }
+.carta { display: flex; flex-direction: column; gap: .8rem; padding: clamp(1.6rem, 3vw, 2.4rem); background: var(--pergaminho-claro); clip-path: var(--degrau); }
+.carta p { max-width: 38rem; }
+.carta .cena { display: flex; align-items: flex-end; justify-content: center; margin-top: auto; padding-top: 1.25rem; }
+.canto { grid-column: span 7; background: var(--musgo-escuro); color: var(--pergaminho-claro); }
+.mercado { grid-column: span 5; }
+.gatos { grid-column: span 12; background: var(--vinho); color: var(--pergaminho-claro); }
+.foco { grid-column: span 5; background: var(--madeira); color: var(--pergaminho-claro); }
+.bichos { grid-column: span 7; }
+.canto .mesa { position: relative; display: block; height: 232px; margin-top: auto; overflow: hidden; background: #1d2512; box-shadow: inset 0 0 0 4px #1a210f; }
+.mesa .janela { position: absolute; top: 24px; left: 8%; width: 52%; height: 132px; padding: 38px 16px 0; background: linear-gradient(#8a7a58 0 20px, var(--pergaminho-claro) 20px); }
+.mesa .janela + .janela { left: 66%; top: 44px; width: 27%; }
+.mesa .janela i { display: block; height: 7px; margin-bottom: 11px; background: #cdbb92; }
+.mesa .janela i:nth-child(even) { width: 72%; }
+.mesa .faixa { position: absolute; inset: auto 4px 4px; display: flex; align-items: flex-end; justify-content: space-around; height: 66px; padding-bottom: 6px; background: linear-gradient(#a9623a 0 60%, #d39a50 60% 84%, var(--musgo) 84%); }
+.mesa .sp { --px: 1; }
+.quarteto { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; text-align: center; }
+.quarteto li { display: grid; justify-items: center; align-content: end; gap: .15rem; line-height: 1.3; }
+.quarteto .sp { --px: 3; margin-bottom: .8rem; }
+.quarteto strong { font: 400 1.75rem/1 var(--titulo); color: var(--ouro-claro); }
+.carta .fauna { flex-wrap: wrap; gap: 1rem 1.3rem; margin-block: auto; }
+.fauna .sp { --px: 3; }
+@media (min-width: 1300px) { .fauna .sp { --px: 4; } }
+
+/* ---------- imagens (aparece quando houver prints) ---------- */
+.imagens { background: var(--madeira); color: var(--pergaminho-claro); }
+.galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem; }
+.galeria video { grid-column: 1 / -1; width: 100%; aspect-ratio: 16/9; background: #000; }
+.galeria img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+
+/* ---------- estúdio (mesma cor de fundo da arte da marca) ---------- */
+.estudio { background: #160e1e; color: var(--pergaminho-claro); }
+.estudio .miolo { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 34rem); justify-content: center; align-items: center; gap: clamp(1.5rem, 6vw, 5rem); }
+.estudio .fala { display: grid; justify-items: start; gap: 1.1rem; }
+
+/* ---------- rodapé ---------- */
+.rodape { padding: clamp(3rem, 6vw, 4.5rem) var(--lado) 2rem; background: var(--madeira); color: var(--pergaminho-claro); }
+.rodape .miolo { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 4rem; align-items: end; }
+.rodape .email { display: inline-block; margin-top: .9rem; font-size: clamp(1.25rem, 2.6vw, 1.625rem); font-weight: 700; color: var(--ouro-claro); overflow-wrap: anywhere; }
+.rodape .links { display: grid; gap: .25rem; padding: 0; list-style: none; }
+.rodape .links a { display: inline-block; padding: .35rem 0; }
+.rodape a:hover { color: var(--ouro); }
+.legal { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 2px solid var(--madeira-clara); font-size: 1rem; color: #cdb88f; }
+
+/* ---------- privacidade ---------- */
+.barra { background: var(--noite); }
+.folha { max-width: 44rem; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem; }
+.folha h1 { font: 400 clamp(2.4rem, 6vw, 3.5rem)/1.05 var(--titulo); text-wrap: balance; }
+.folha h2 { margin: 2.4rem 0 .6rem; font-size: 1.875rem; }
+.folha p + p, .folha p + ul { margin-top: .8rem; }
+.folha ul { padding-left: 1.2rem; }
+.folha li + li { margin-top: .4rem; }
+.folha .data { margin: .6rem 0 1.6rem; color: var(--tinta-suave); }
+.folha .resumo { padding: 1.4rem 1.6rem; background: var(--pergaminho-claro); clip-path: var(--degrau); font-size: 1.3125rem; }
+.folha code { font-size: .95em; overflow-wrap: anywhere; }
+
+/* ---------- telas menores ---------- */
+@media (max-width: 1100px) {
+  .hero { padding-top: 0; }
+  .hero .fundo { position: relative; aspect-ratio: 5/4; max-height: 60svh; width: 100%; margin-top: -4.75rem; }
+  .hero .fundo img { object-position: 50% 0; }
+  .hero .fundo::after { background: linear-gradient(rgb(20 10 8 / .8), transparent 32%, transparent 62%, var(--noite)); }
+  .hero-texto { width: auto; min-height: 0; margin: -4rem var(--lado) 0; padding-bottom: 2.5rem; }
+  .hero h1 { width: min(19rem, 86%); }
+}
+@media (max-width: 900px) {
+  .canto, .mercado, .foco, .bichos { grid-column: 1 / -1; }
+  .estudio .miolo { grid-template-columns: minmax(0, 34rem); }
+  .estudio .marca-grande { width: min(20rem, 80%); justify-self: center; }
+}
+@media (max-width: 640px) {
+  .topo { gap: .75rem; padding-block: .9rem; }
+  .hero .fundo { margin-top: 0; }
+  .hero .fundo::after { background: linear-gradient(transparent 62%, var(--noite)); }
+  .idiomas button { min-width: 2.75rem; padding: 0 .55rem; }
+  .topo nav { display: none; }
+  .topo .idiomas { margin-left: auto; }
+  .marca { gap: .5rem; font-size: 1.25rem; }
+  .marca img { width: 38px; height: 38px; }
+  .quarteto { grid-template-columns: repeat(2, 1fr); }
+  .galeria, .rodape .miolo { grid-template-columns: 1fr; }
+  .vila .so-largo { display: none; }
+  .carta .fauna { gap: .5rem; }
+  .fauna .sp { --px: 2; }
+  .mesa .so-largo { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim { animation: none; }
+  .vila .anda { animation: none; left: var(--parado); }
+}
